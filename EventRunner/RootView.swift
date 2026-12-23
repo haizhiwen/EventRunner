@@ -23,6 +23,7 @@ struct RootView: View {
             // 而且 Apple 的最佳实践是"上下文触发"——用户创建第一个事件时再问。
             #if DEBUG
             await DemoData.seedIfRequested()
+            WidgetGallery.exportIfRequested()
             // 启动参数 -tab 1 由 NSArgumentDomain 自动注入 UserDefaults
             let requestedTab = UserDefaults.standard.integer(forKey: "tab")
             if requestedTab > 0 { selection = requestedTab }

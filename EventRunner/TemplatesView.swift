@@ -26,6 +26,15 @@ struct TemplatesView: View {
             .sheet(item: $editing) { template in
                 EventEditorView(template: template, model: model)
             }
+            .task {
+                #if DEBUG
+                // 启动参数 -openTemplate exam 可直接打开指定模板的编辑页
+                if let raw = UserDefaults.standard.string(forKey: "openTemplate"),
+                   let template = TemplateCatalog.template(id: raw) {
+                    editing = template
+                }
+                #endif
+            }
         }
     }
 }

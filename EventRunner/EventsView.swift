@@ -73,6 +73,13 @@ struct EventRow: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(instance.title).font(.headline)
+                CountdownText(
+                    start: instance.startDate,
+                    end: instance.endDate,
+                    countsDown: instance.kind.countsDown,
+                    font: .system(.subheadline, design: .rounded).weight(.semibold)
+                )
+                .foregroundStyle(instance.accent.color)
                 HStack(spacing: 6) {
                     Text(instance.endDate.formatted(.dateTime.month().day().hour().minute()))
                     if instance.counter > 0 {
