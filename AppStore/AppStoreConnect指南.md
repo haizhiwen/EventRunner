@@ -67,8 +67,6 @@ App Store Connect → **My Apps** → 左上角 **+** → **New App**
 | Secondary Category | **Productivity（效率）** |
 | Copyright | `2026 Curvature Engine International Limited` |
 | Privacy Policy URL | `https://haizhiwen.github.io/EventRunner/` |
-| Supports Third-Party Content | **No** |
-| Contains Third-Party Content | **No** |
 
 > **隐私政策网址的语言问题**：App Store Connect 里每个语言版本有各自的隐私政策网址字段。
 > 中文版填 `https://haizhiwen.github.io/EventRunner/`，英文版填 `https://haizhiwen.github.io/EventRunner/en/`。
@@ -87,8 +85,8 @@ App Store Connect → **My Apps** → 左上角 **+** → **New App**
 | 包含暴力 | No |
 | 包含脏话 | No |
 | 包含赌博 | No |
-| 用户能互相交流 | No |
-| 用户能分享内容 | No |
+| 允许用户互相交流 | No |
+| 允许用户分享内容给其他用户 | No |
 | 购买数字商品 | **No**（v1.0.0 免费，无内购） |
 
 ### 3.3 Version Information（版本信息）
