@@ -4,6 +4,20 @@
 1. 把整个项目放到 GitHub 维护（含自动编译 CI）
 2. 把隐私政策页部署上线，拿到 App Store 要填的网址
 
+## 本项目当前状态
+
+| 项 | 值 |
+|---|---|
+| 本地路径 | `/Users/wangyajun/Desktop/OPC/EventRunner` |
+| GitHub 仓库 | `https://github.com/haizhiwen/EventRunner` |
+| 隐私政策（中文，**App Store 填这个**） | `https://haizhiwen.github.io/EventRunner/` |
+| 隐私政策（英文） | `https://haizhiwen.github.io/EventRunner/en/` |
+| 远端协议 | SSH（`git@github.com:haizhiwen/EventRunner.git`） |
+| 默认分支 | `main` |
+
+下面的步骤是**首次搭建时**用的，仓库已经建好了，日常维护只需要看
+「四、日常维护」和「五、常见问题」。
+
 ---
 
 ## 一、首次推送到 GitHub

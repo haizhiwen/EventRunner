@@ -8,11 +8,16 @@
 
 ## 快速开始
 
+项目位置：`/Users/wangyajun/Desktop/OPC/EventRunner`
+
 ```bash
 brew install xcodegen          # 只需一次
 xcodegen generate              # 生成 EventRunner.xcodeproj
 open EventRunner.xcodeproj
 ```
+
+拉取远端最新代码后，先跑一次 `xcodegen generate` 再打开工程
+（`EventRunner.xcodeproj` 不入库，见 [DEPLOY.md](DEPLOY.md)）。
 
 命令行编译验证：
 
