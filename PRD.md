@@ -1,7 +1,7 @@
 # 形态三 PRD：场景事件倒计时（EventRunner）
 
 > 版本 v1.0 ｜ 2026-12-23
-> 一期范围：iOS 单端，一个��，零自有服务器。
+> 一期范围：iOS 单端，一个人做，零自有服务器。
 
 ---
 
@@ -11,7 +11,7 @@
 
 用户不是在用一个倒计时 App，而是在主屏、锁屏、灵动岛、控制中心四处都能"看见并操作"自己的待办时刻。
 
-## 2. 与"倒数日 App"���区别
+## 2. 与"倒数日 App"的区别
 
 市面上的倒数日只做一件事：显示"距离 X 还有 N 天"。
 
@@ -60,7 +60,7 @@ WidgetKit    ActivityKit  ControlWidget   AppIntents
 ### 被否掉的模板（记录理由，避免反复）
 
 - ❌ 航班 / 快递 / 股价：需要服务端推送，违背零服务器前提
-- ❌ 习惯打卡：赛���拥挤（潮汐、专注清单、streaks 一大把），且需要长期留存运营
+- ❌ 习惯打卡：赛道拥挤（潮汐、专注清单、streaks 一大把），且需要长期留存运营
 - ❌ 学习打卡 / 番茄钟：同上，形态一已单独评估
 
 ## 5. 产品结构与免费边界
@@ -124,12 +124,14 @@ EventRunnerWidget/           Widget Extension target
 - ✅ `Activity.request` 成功，4 个实时活动均为 `state: active`
 - ✅ Widget 扩展成功渲染全部四种尺寸，含 iOS 27 新增的 `systemExtraLargePortrait`
 
-### 待验证（需要真机）
+### 真机验证（已完成）
 
-- ⏳ 灵动岛 / 锁屏的**视觉呈现**（模拟器里 chronod 的岛渲染不可靠，需真机确认）
-- ⏳ App Group 跨进程共享（模拟器无签名时走了本地 fallback，需签名后验证）
-- ⏳ 控制中心控件的实际添加与触发
-- ⏳ 交互式小组件在主屏的真实点击行为
+- ✅ 真机 Release 签名构建通过，App 与 Widget Extension 签名均为 `S7K5FBMDA5.*`
+- ✅ App Group `group.com.opcyj.eventrunner` 已注册，主屏小组件 / 实时活动 / 控制中心控件全部实测可用
+- ✅ 倒计时显示「天」：超过 24 小时显示「3 天 04:00:00」，天数静态计算、秒数由系统 timer 驱动
+- ✅ 通知权限改为「创建第一个事件时」才申请，不再阻塞启动
+
+> 模拟器不渲染灵动岛，实时活动的**截图**只能真机拍（不影响功能本身）。
 
 ## 7. ASO 与获客
 
@@ -177,11 +179,15 @@ EventRunnerWidget/           Widget Extension target
 | 买断转化低 | 中 | 中 | 准备主题包 IAP 作为补充收入 |
 | 模板不够用导致差评 | 中 | 中 | "自定义事件"保底 + 快速跟进高频差评场景 |
 
-## 11. 上架前必须改的 5 件事
+## 11. 上架前必须改的 5 件事 —— 已全部完成 ✅
 
-1. **App Group ID** → 换成你自己的（`Shared/Support/AppGroup.swift` + 两个 entitlements + `project.yml`），
-   并在 Developer Portal 注册，两个 target 都勾上
-2. **Bundle ID** → `project.yml` 里 `com.wangyajun.*` 全换
-3. **签名** → 填 `DEVELOPMENT_TEAM`
-4. **AppIcon 与 Assets.xcassets** → 目前缺失，必须补
-5. **隐私政策页** → 上架必填，GitHub Pages / Cloudflare Pages 静态免费即可
+| # | 项 | 现状 |
+|---|---|---|
+| 1 | **App Group ID** | ✅ `group.com.opcyj.eventrunner`，`Shared/Support/AppGroup.swift` + 两个 entitlements + `project.yml` 四处一致，Developer Portal 已注册 |
+| 2 | **Bundle ID** | ✅ `com.opcyj.eventrunner` / `com.opcyj.eventrunner.widget`，`project.yml` 里已无 `com.wangyajun.*` |
+| 3 | **签名** | ✅ `DEVELOPMENT_TEAM = S7K5FBMDA5`（Curvature Engine International Limited） |
+| 4 | **AppIcon 与 Assets.xcassets** | ✅ 1024×1024 无 alpha，已打包 |
+| 5 | **隐私政策页** | ✅ https://haizhiwen.github.io/EventRunner/ （英文 /en/） |
+
+**剩下的只有 App Store Connect 后台手工填表**，照 `AppStore/AppStoreConnect指南.md` 走即可。
+中国大陆区需 ICP 备案，未备案就先取消该区销售范围。

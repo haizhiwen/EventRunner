@@ -1,6 +1,6 @@
 # App Store 提审材料
 
-第一版（v1.0.0）免费上架所需��全部材料。付费层（StoreKit 2 买断 + 主题包 IAP）在上架之后再做。
+第一版（v1.0.0）免费上架所需的全部材料。付费层（StoreKit 2 买断 + 主题包 IAP）在上架之后再做。
 
 ## 目录
 
@@ -10,6 +10,7 @@ AppStore/
 ├── validate_copy.py       ← 字符数校验，直接解析 商店信息.md
 ├── ReviewNotes.md         ← 审核备注（中英双语），说明如何验证各项功能
 ├── 提审清单.md             ← 提审前逐项自查清单
+├── AppStoreConnect指南.md   ← 照着点的后台填表操作指南（点哪里、填什么）
 ├── make_screenshots.py    ← 合成商店截图
 ├── add_device_shots.py    ← 把真机拍的截图合成为同样风格的商店页
 ├── Screenshots/
@@ -32,11 +33,13 @@ AppStore/
 
 ## 还缺什么（阻塞提审）
 
-只有一项是硬阻塞，其余都可以后补：
+工程侧已全部就绪：**Bundle ID、App Group、Team ID、证书、描述文件都已配置并验证过**，
+两个 App ID 也已在开发者门户注册（见 `AppStoreConnect指南.md` 第 0 节）。
 
-1. **Bundle ID / App Group ID / Team ID 换成你自己的**（见 `提审清单.md` 第一节）
-2. **Apple Developer 账号**：本机 Xcode 还没登录过开发者账号
-3. **中国大陆区上架需要 ICP 备案**，或在销售范围里取消中国大陆
+剩下的只有两件事，都在 App Store Connect 后台手工做：
+
+1. **照着 `AppStoreConnect指南.md` 填完整个表单**（约 20 分钟）
+2. **中国大陆区上架需要 ICP 备案**，或在销售范围里取消中国大陆（建议先取消，备案下来再加）
 
 ## 截图是怎么来的
 
@@ -65,11 +68,11 @@ shoot() {
   DEV="$1"; OUT="$2"
   xcrun simctl boot "$DEV" 2>/dev/null || true
   xcrun simctl bootstatus "$DEV" -b >/dev/null 2>&1
-  xcrun simctl uninstall "$DEV" com.wangyajun.eventrunner 2>/dev/null || true
+  xcrun simctl uninstall "$DEV" com.opcyj.eventrunner 2>/dev/null || true
   xcrun simctl install "$DEV" "$APP_DIR"
   run() { local n="$1"; shift
-    xcrun simctl terminate "$DEV" com.wangyajun.eventrunner 2>/dev/null || true; sleep 1
-    xcrun simctl launch "$DEV" com.wangyajun.eventrunner "$@" >/dev/null 2>&1; sleep 5
+    xcrun simctl terminate "$DEV" com.opcyj.eventrunner 2>/dev/null || true; sleep 1
+    xcrun simctl launch "$DEV" com.opcyj.eventrunner "$@" >/dev/null 2>&1; sleep 5
     xcrun simctl io "$DEV" screenshot "$OUT/$n" >/dev/null 2>&1
   }
   run 01-templates.png -seedDemoData -tab 0
@@ -84,9 +87,9 @@ shoot "iPhone 18 Pro Max" /tmp/shots/1320
 # 3. 导出小组件渲染
 xcrun simctl boot "iPhone 18 Pro" 2>/dev/null || true
 xcrun simctl bootstatus "iPhone 18 Pro" -b >/dev/null 2>&1
-xcrun simctl launch booted com.wangyajun.eventrunner -exportWidgetGallery >/dev/null 2>&1
+xcrun simctl launch booted com.opcyj.eventrunner -exportWidgetGallery >/dev/null 2>&1
 sleep 7
-CONT=$(xcrun simctl get_app_container booted com.wangyajun.eventrunner data)
+CONT=$(xcrun simctl get_app_container booted com.opcyj.eventrunner data)
 cp "$CONT/Documents/WidgetGallery/"*.png /tmp/shots/
 cp "$CONT/Documents/WidgetGallery/"*.png AppStore/WidgetRenders/
 
