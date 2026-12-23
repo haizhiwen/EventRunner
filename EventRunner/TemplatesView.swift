@@ -1,0 +1,79 @@
+import SwiftUI
+
+struct TemplatesView: View {
+    let model: EventsModel
+    @State private var editing: EventTemplate?
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                LazyVGrid(
+                    columns: [GridItem(.adaptive(minimum: 160), spacing: 12)],
+                    spacing: 12
+                ) {
+                    ForEach(model.templates) { template in
+                        Button {
+                            editing = template
+                        } label: {
+                            TemplateCard(template: template)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding()
+            }
+            .navigationTitle("场景模板")
+            .sheet(item: $editing) { template in
+                EventEditorView(template: template, model: model)
+            }
+        }
+    }
+}
+
+struct TemplateCard: View {
+    let template: EventTemplate
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Image(systemName: template.symbol)
+                .font(.system(size: 26, weight: .semibold))
+                .foregroundStyle(template.accent.color)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text(template.title)
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                Text(template.detail)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+            }
+
+            Spacer(minLength: 0)
+
+            HStack(spacing: 6) {
+                Text(template.kind.displayName)
+                    .font(.caption2)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(template.accent.color.opacity(0.15), in: Capsule())
+
+                if template.isPremium {
+                    Text("PRO")
+                        .font(.caption2.weight(.bold))
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(.orange.opacity(0.2), in: Capsule())
+                        .foregroundStyle(.orange)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(Color(.secondarySystemGroupedBackground))
+        )
+    }
+}

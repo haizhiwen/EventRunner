@@ -1,0 +1,33 @@
+# ---- Xcode / Swift ----
+build/
+DerivedData/
+*.xcuserstate
+*.xcuserdatad/
+xcuserdata/
+*.xcscmblueprint
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+.swiftpm/
+Packages/
+Package.resolved
+
+# ---- 工程文件不入库 ----
+# EventRunner.xcodeproj 由 project.yml + xcodegen generate 生成，是可再生产物。
+# 不入库可以彻底避免 pbxproj 合并冲突；克隆后跑一次 xcodegen 即可。
+# 如果你更希望双击就能打开，把下面这行删掉并把工程文件提交进去。
+EventRunner.xcodeproj/
+
+# ---- 签名与密钥（绝对不要提交）----
+*.mobileprovision
+*.p12
+*.cer
+Secrets.xcconfig
+*.xcconfig.local
+.env
+
+# ---- macOS ----
+.DS_Store
+._*
