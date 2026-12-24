@@ -38,7 +38,14 @@
 • 本应用的最小部署版本为 iOS 18.0，实时活动需要 iOS 16.1 以上系统支持。
 
 【网络访问】
-本应用不发起任何网络请求。全部功能在设备本地完成。
+本应用仅有一处网络访问：您在「设置 → 隐私政策」中主动打开隐私政策页时，
+App 会使用系统 WebView（WKWebView）加载本应用自己的隐私政策网页（GitHub Pages 上的静态页面）。
+该页面是纯静态 HTML，不含任何分析脚本、广告、追踪代码或第三方 SDK，
+也不会读取或上传设备上的任何数据。
+页面右上角的「在 Safari 中打开」按钮会把网址交给系统浏览器处理，属于用户主动行为，
+不计入 App 自身的网络访问。
+除此之外，本应用的全部功能——事件记录、本地通知、主屏小组件、实时活动、控制中心控件——
+均在设备本地完成，不发起任何网络请求，不依赖任何服务器。
 
 【如有疑问】
 可回复本备注，或发邮件至 qlyqguoji.service@gmail.com。
@@ -87,7 +94,16 @@ There is therefore no server-side functionality for the reviewer to sign into.
 • Minimum deployment target is iOS 18.0. Live Activities require iOS 16.1 or later.
 
 【Network access】
-This app makes no network requests. All functionality happens on the device.
+This app has exactly one network access point: when you open
+「设置 → 隐私政策」 (Settings → Privacy Policy), the app loads its own privacy
+policy page — a static HTML page hosted on GitHub Pages — using the system web
+view (WKWebView). That page contains no analytics, no ads, no tracking code and
+no third-party SDKs, and it never reads or uploads any data from your device.
+The "Open in Safari" button in the top-right corner hands the URL to the system
+browser, which the system attributes to the user rather than to the app.
+Apart from that, every feature — event records, local notifications, the Home
+Screen widget, Live Activities and the Control Center widget — runs entirely on
+the device, makes no network requests, and depends on no server.
 
 【Questions】
 Reply to this note, or email qlyqguoji.service@gmail.com.
