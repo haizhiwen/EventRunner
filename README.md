@@ -71,16 +71,25 @@ EventRunnerWidget/           Widget Extension target
 读写，不引入 `ModelContext` 的跨进程并发问题；Widget 侧不必开库。
 以后要换 SwiftData，只需替换 `SharedStore` 的实现，调用方一行都不用改。
 
-## 演示数据
+## 调试入口
 
-Debug 构建带一个演示数据入口，用于验证链路和拍商店截图：
+Debug 构建带一组启动参数，用于验证链路和拍商店截图：
 
 ```bash
-xcrun simctl launch booted com.wangyajun.eventrunner -seedDemoData -tab 1
+xcrun simctl launch booted com.opcyj.eventrunner -seedDemoData -tab 1
 ```
 
 - `-seedDemoData` 注入 4 个示例事件并拉起实时活动
-- `-tab 1` 直接打开「事件」页（0 模板 / 1 事件 / 2 设置）
+- `-tab N` 直接打开对应页（0 模板 / 1 事件 / 2 设置）
+- `-openTemplate <模板id>` 直接打开模板库中该模板的编辑弹窗（如 `exam`）
+- `-showPicker YES` 在事件页直接进入「选择模板」页
+- `-showEditor <模板id>` 在事件页直接进入该模板的编辑页
+- `-showPrivacy YES` 在设置页直接进入隐私政策页
+- `-exportWidgetGallery` 把小组件渲染图导出到 App 容器的 Documents/WidgetGallery/
+
+> 注意：`simctl launch` 对**已运行**的 App 只是激活、不重新读取启动参数，
+> 每次切换前必须先 `terminate`。
+> 另外，裸写 `-showPicker`（不带值）不会被 UserDefaults 解析，必须写成 `-showPicker YES`。
 
 ## 已知边界
 

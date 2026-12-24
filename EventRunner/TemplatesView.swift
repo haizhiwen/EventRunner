@@ -7,24 +7,15 @@ struct TemplatesView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                LazyVGrid(
-                    columns: [GridItem(.adaptive(minimum: 160), spacing: 12)],
-                    spacing: 12
-                ) {
-                    ForEach(model.templates) { template in
-                        Button {
-                            editing = template
-                        } label: {
-                            TemplateCard(template: template)
-                        }
-                        .buttonStyle(.plain)
-                    }
+                TemplateGrid(templates: model.templates) { template in
+                    editing = template
                 }
-                .padding()
             }
             .navigationTitle("场景模板")
             .sheet(item: $editing) { template in
-                EventEditorView(template: template, model: model)
+                NavigationStack {
+                    EventEditorView(template: template, model: model)
+                }
             }
             .task {
                 #if DEBUG
@@ -36,6 +27,29 @@ struct TemplatesView: View {
                 #endif
             }
         }
+    }
+}
+
+/// 模板网格。模板库和事件页的模板选择页共用同一份，保证两处看到的内容一致。
+struct TemplateGrid: View {
+    let templates: [EventTemplate]
+    let onSelect: (EventTemplate) -> Void
+
+    var body: some View {
+        LazyVGrid(
+            columns: [GridItem(.adaptive(minimum: 160), spacing: 12)],
+            spacing: 12
+        ) {
+            ForEach(templates) { template in
+                Button {
+                    onSelect(template)
+                } label: {
+                    TemplateCard(template: template)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding()
     }
 }
 

@@ -3,6 +3,9 @@ import SwiftUI
 struct EventsView: View {
     let model: EventsModel
 
+    /// 事件页的导航栈：.picker 选模板，.editor 进编辑页。
+    @State private var path: [EventsRoute] = []
+
     private var sorted: [EventInstance] {
         model.instances.sorted { lhs, rhs in
             if lhs.isActive != rhs.isActive { return lhs.isActive }
@@ -11,14 +14,17 @@ struct EventsView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             Group {
                 if model.instances.isEmpty {
-                    ContentUnavailableView(
-                        "还没有事件",
-                        systemImage: "tray",
-                        description: Text("去「模板」里挑一个场景开始。")
-                    )
+                    ContentUnavailableView {
+                        Label("还没有事件", systemImage: "tray")
+                    } description: {
+                        Text("挑一个场景模板就能开始。")
+                    } actions: {
+                        Button("选择模板") { path.append(.picker) }
+                            .buttonStyle(.borderedProminent)
+                    }
                 } else {
                     List {
                         ForEach(sorted) { instance in
@@ -51,7 +57,44 @@ struct EventsView: View {
                 }
             }
             .navigationTitle("我的事件")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        path.append(.picker)
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+                    .accessibilityLabel("新建事件")
+                }
+            }
+            .navigationDestination(for: EventsRoute.self) { route in
+                switch route {
+                case .picker:
+                    TemplatePickerView(model: model) { template in
+                        path.append(.editor(template))
+                    }
+                case .editor(let template):
+                    EventEditorView(template: template, model: model)
+                }
+            }
+            .task {
+                #if DEBUG
+                // 启动参数 -showPicker 进模板选择页；-showEditor <模板id> 直接进编辑页
+                if UserDefaults.standard.string(forKey: "showPicker") != nil {
+                    path.append(.picker)
+                }
+                if let raw = UserDefaults.standard.string(forKey: "showEditor"),
+                   let template = TemplateCatalog.template(id: raw) {
+                    path.append(.editor(template))
+                }
+                #endif
+            }
         }
+    }
+
+    enum EventsRoute: Hashable {
+        case picker
+        case editor(EventTemplate)
     }
 
     enum RowAction {

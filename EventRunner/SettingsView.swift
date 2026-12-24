@@ -2,9 +2,10 @@ import SwiftUI
 
 struct SettingsView: View {
     @State private var notificationsEnabled = true
+    @State private var path: [SettingsRoute] = []
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             Form {
                 Section("提醒") {
                     Toggle("到点本地通知", isOn: $notificationsEnabled)
@@ -25,9 +26,33 @@ struct SettingsView: View {
                 Section("关于") {
                     LabeledContent("版本", value: "1.0 (1)")
                     LabeledContent("数据", value: "全部保存在本机")
+                    NavigationLink(value: SettingsRoute.privacy) {
+                        Label("隐私政策", systemImage: "hand.raised")
+                    }
+                    Text("本应用不收集任何信息，隐私政策全文如下。")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
             }
             .navigationTitle("设置")
+            .navigationDestination(for: SettingsRoute.self) { route in
+                switch route {
+                case .privacy:
+                    PrivacyPolicyView(url: AppInfo.privacyPolicyURL)
+                }
+            }
+            .task {
+                #if DEBUG
+                // 启动参数 -showPrivacy 直接进隐私政策页
+                if UserDefaults.standard.string(forKey: "showPrivacy") != nil {
+                    path.append(.privacy)
+                }
+                #endif
+            }
         }
+    }
+
+    enum SettingsRoute: Hashable {
+        case privacy
     }
 }
