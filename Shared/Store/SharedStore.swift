@@ -80,6 +80,18 @@ actor SharedStore {
         persist()
     }
 
+    /// 重新开始一个已经结束的事件：按原来的时长重新计时。
+    func restart(id: UUID, at date: Date = Date()) {
+        guard let index = instances.firstIndex(where: { $0.id == id }) else { return }
+        var instance = instances[index]
+        let duration = max(60, instance.endDate.timeIntervalSince(instance.startDate))
+        instance.startDate = date
+        instance.endDate = date.addingTimeInterval(duration)
+        instance.isActive = true
+        instances[index] = instance
+        persist()
+    }
+
     func activate(id: UUID) {
         guard let index = instances.firstIndex(where: { $0.id == id }) else { return }
         instances[index].isActive = true

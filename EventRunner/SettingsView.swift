@@ -1,8 +1,16 @@
 import SwiftUI
+import UIKit
+import UserNotifications
 
 struct SettingsView: View {
-    @State private var notificationsEnabled = true
+    let model: EventsModel
+
+    @State private var notificationsEnabled = NotificationScheduler.isEnabled
+    @State private var authorizationStatus: UNAuthorizationStatus = .notDetermined
     @State private var path: [SettingsRoute] = []
+
+    @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -10,6 +18,17 @@ struct SettingsView: View {
                 Form {
                     Section("提醒") {
                         Toggle("到点本地通知", isOn: $notificationsEnabled)
+                            .onChange(of: notificationsEnabled) { _, newValue in
+                                Task {
+                                    await NotificationScheduler.setEnabled(newValue)
+                                    await NotificationScheduler.resync(with: model.instances)
+                                }
+                            }
+                        LabeledContent("通知权限", value: authorizationText)
+                        if authorizationStatus == .denied {
+                            Button("去系统设置开启通知") { openSystemSettings() }
+                                .font(.callout)
+                        }
                         Text("本地通知是零服务器方案下唯一可靠的提醒通道。")
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -54,6 +73,20 @@ struct SettingsView: View {
                         path.append(.privacy)
                     }
                     #endif
+
+                    await refreshAuthorizationStatus()
+
+                    // 等设置页稳定后再预热 WebKit：
+                    // 首次创建 WKWebView 的那笔主线程开销，不要打在转场动画上。
+                    Task {
+                        try? await Task.sleep(for: .milliseconds(600))
+                        WebKitWarmUp.run()
+                    }
+                }
+                .onChange(of: scenePhase) { _, phase in
+                    // 从系统设置里改完权限回到 App，状态要重新读一次
+                    guard phase == .active else { return }
+                    Task { await refreshAuthorizationStatus() }
                 }
                 .onAppear {
                     #if DEBUG
@@ -72,5 +105,26 @@ struct SettingsView: View {
 
     enum SettingsRoute: Hashable {
         case privacy
+    }
+
+    private var authorizationText: String {
+        switch authorizationStatus {
+        case .authorized: "已允许"
+        case .provisional: "仅静默推送"
+        case .denied: "已拒绝"
+        case .ephemeral: "临时允许"
+        case .notDetermined: "尚未询问"
+        @unknown default: "未知"
+        }
+    }
+
+    private func refreshAuthorizationStatus() async {
+        authorizationStatus = await NotificationScheduler.authorizationStatus()
+    }
+
+    private func openSystemSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) {
+            openURL(url)
+        }
     }
 }

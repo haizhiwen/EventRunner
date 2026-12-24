@@ -85,16 +85,38 @@ xcrun simctl launch booted com.opcyj.eventrunner -seedDemoData -tab 1
 - `-showPicker YES` 在事件页直接进入「选择模板」页
 - `-showEditor <模板id>` 在事件页直接进入该模板的编辑页
 - `-showPrivacy YES` 在设置页直接进入隐私政策页
+- `-scrollPrivacy YES` 把设置页滚到「小组件」分区顶部（拍商店截图用）
+- `-grantNotifications YES` 临时拿一个不弹窗的 provisional 通知授权（模拟器里验证通知用）
 - `-exportWidgetGallery` 把小组件渲染图导出到 App 容器的 Documents/WidgetGallery/
 
 > 注意：`simctl launch` 对**已运行**的 App 只是激活、不重新读取启动参数，
 > 每次切换前必须先 `terminate`。
 > 另外，裸写 `-showPicker`（不带值）不会被 UserDefaults 解析，必须写成 `-showPicker YES`。
 
+## 本地通知怎么保证能送达
+
+**本地通知不需要任何后台模式。** 通知请求一旦交给系统（`UNUserNotificationCenter`），
+即使 App 被挂起甚至被系统回收，系统也会在到点时送达——这部分由系统的
+usernotificationsd 负责。`UIBackgroundModes` 是给后台任务/音频/定位用的，
+和本地通知无关，乱加反而有 2.5.4 拒审风险。
+
+真正会让通知消失的是这几条，代码里都做了对应处理：
+
+| 情况 | 处理 |
+|---|---|
+| 事件完成续期 / 推迟 / 重新开始，时间点变了 | 每次改动后 `NotificationScheduler.resync` 重排（`EventsModel`） |
+| 用户把 App 从多任务界面划掉（强制退出），系统清空待发通知 | App 启动和每次回到前台都对账补排（`RootView`） |
+| App 在前台时系统会静默吞掉通知 | 设了 `UNUserNotificationCenterDelegate`（`NotificationPresenter`），要求弹横幅 |
+| 周期事件的这一轮在 App 不在前台时结束了 | `BGAppRefreshTask` 后台刷新推进到下一轮（`BackgroundRefresh`） |
+
+`BGAppRefreshTask` 由系统择机执行，不是定时器，拿它当精确闹钟用会翻车——
+精确到点的提醒仍然只靠本地通知。后台刷新只负责"把队列补齐"。
+
 ## 已知边界
 
 - 实时活动单个最长 8 小时；同 App 最多同时 5 个活动。
-- 周期事件在 App 挂起时不会自动推进下一轮，靠本地通知提醒 + 回前台重算。
+- 用户强制退出 App 后系统会清空待发通知，这是 iOS 的行为，没有绕过的办法；
+  重新打开 App 时会自动补排。
 - 控制中心控件不支持 per-instance 配置，所以做的是「完成当前最紧急事件」。
 - `systemExtraLargePortrait`（iOS 27 新尺寸）用 `#if compiler(>=6.4)` 编译期守卫，
   旧版 Xcode 上自动跳过，不影响编译。

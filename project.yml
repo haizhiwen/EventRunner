@@ -50,6 +50,12 @@ targets:
         NSSupportsLiveActivities: true
         NSSupportsLiveActivitiesFrequentUpdates: true
         ITSAppUsesNonExemptEncryption: false
+        # 后台刷新：把"下一轮该响的提醒"在 App 不在前台时补排上。
+        # 本地通知本身不需要后台模式，这里只用于 BGAppRefreshTask。
+        UIBackgroundModes:
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.opcyj.eventrunner.refresh
 
   EventRunnerWidgetExtension:
     type: app-extension
