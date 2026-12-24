@@ -27,46 +27,43 @@ struct EventsView: View {
                     }
                 } else {
                     List {
-                        ForEach(sorted) { instance in
-                            EventRow(instance: instance) { action in
-                                Task {
-                                    switch action {
-                                    case .complete: await model.complete(instance)
-                                    case .start: await model.start(instance)
-                                    }
-                                }
-                            }
-                            .swipeActions(edge: .trailing) {
-                                Button(role: .destructive) {
+                        Section {
+                            ForEach(sorted) { instance in
+                                EventRow(instance: instance) { action in
                                     Task {
-                                        NotificationScheduler.cancel(eventID: instance.id)
-                                        await model.delete(instance)
+                                        switch action {
+                                        case .complete: await model.complete(instance)
+                                        case .start: await model.start(instance)
+                                        }
                                     }
-                                } label: {
-                                    Label("删除", systemImage: "trash")
                                 }
-                                Button {
-                                    Task { await model.complete(instance) }
-                                } label: {
-                                    Label("完成", systemImage: "checkmark")
+                                .swipeActions(edge: .trailing) {
+                                    Button(role: .destructive) {
+                                        Task {
+                                            NotificationScheduler.cancel(eventID: instance.id)
+                                            await model.delete(instance)
+                                        }
+                                    } label: {
+                                        Label("删除", systemImage: "trash")
+                                    }
+                                    Button {
+                                        Task { await model.complete(instance) }
+                                    } label: {
+                                        Label("完成", systemImage: "checkmark")
+                                    }
+                                    .tint(instance.accent.color)
                                 }
-                                .tint(instance.accent.color)
                             }
+                        } footer: {
+                            AddEventRow {
+                                path.append(.picker)
+                            }
+                            .padding(.top, 10)
                         }
                     }
                 }
             }
             .navigationTitle("我的事件")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        path.append(.picker)
-                    } label: {
-                        Image(systemName: "plus")
-                    }
-                    .accessibilityLabel("新建事件")
-                }
-            }
             .navigationDestination(for: EventsRoute.self) { route in
                 switch route {
                 case .picker:
@@ -99,6 +96,51 @@ struct EventsView: View {
 
     enum RowAction {
         case complete, start
+    }
+}
+
+/// 列表底部的「添加事件」行。
+///
+/// 放在 table view 的 footer 上，图标尺寸、标题字号、行高都与 EventRow 对齐，
+/// 视觉上就是一条普通 cell，只是内容是"新建"。
+struct AddEventRow: View {
+    let action: () -> Void
+
+    /// List 默认把 footer 内容内缩到与 cell 图标对齐（实测 36pt），
+    /// 而上方卡片的左右边缘在 16pt。要让这一行看起来属于同一张卡片，
+    /// 背景要向两侧各外扩 20pt，同时用等量内缩把图标拉回 36pt。
+    private static let cardOverflow: CGFloat = 20
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Image(systemName: "plus.circle.fill")
+                    .font(.system(size: 20, weight: .semibold))
+                    .foregroundStyle(Color.accentColor)
+                    .frame(width: 38, height: 38)
+                    .background(
+                        Color.accentColor.opacity(0.14),
+                        in: RoundedRectangle(cornerRadius: 11)
+                    )
+
+                Text("添加事件")
+                    .font(.headline)
+                    .foregroundStyle(Color.accentColor)
+
+                Spacer()
+            }
+            .padding(.leading, Self.cardOverflow)
+            .padding(.vertical, 4)
+            .frame(maxWidth: .infinity)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.trailing, Self.cardOverflow * 2)
+        .background(
+            Color(.secondarySystemGroupedBackground),
+            in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+        )
+        .padding(.horizontal, -Self.cardOverflow)
     }
 }
 
