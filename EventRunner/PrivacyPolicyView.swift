@@ -47,6 +47,9 @@ struct PrivacyPolicyView: View {
 /// 直接用会让这一页在转场时先按半屏高度布局、加载完再跳一次——
 /// 表现就是"先卡一下半屏，然后再进入"。
 /// 外面套一层没有固有尺寸的普通容器视图，布局就只由导航栈给的尺寸决定，不会跳。
+///
+/// 另外，WKWebView 自带的边缘滑动手势必须关掉——它会和导航栈的返回手势抢边缘，
+/// 导致滑动滑出页面时卡顿。详见 makeUIView 里的注释。
 struct WebPageView: UIViewRepresentable {
     let url: URL
     @Binding var isLoading: Bool
@@ -58,14 +61,31 @@ struct WebPageView: UIViewRepresentable {
     func makeUIView(context: Context) -> UIView {
         let container = UIView()
         container.backgroundColor = .clear
+        container.clipsToBounds = true
 
         let webView = WKWebView(frame: container.bounds)
         webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        webView.allowsBackForwardNavigationGestures = true
-        // 页面画出来之前让容器底色透上来，避免白底一闪
-        webView.isOpaque = false
-        webView.backgroundColor = .clear
-        webView.scrollView.backgroundColor = .clear
+
+        // 关掉 WKWebView 自带的边缘滑动返回/前进手势。
+        //
+        // 它和导航栈的 interactivePop 手势抢同一条屏幕边缘：两套手势识别器
+        // 共用同一个坐标系，又没有优先级协商，用户手指刚落下时互相打断，
+        // 表现就是"滑出页面时卡一下"（WebKit 侧也有相关记录：#324512）。
+        // 本页根本没有可前进的历史，这个手势在这里没有意义，直接关掉。
+        webView.allowsBackForwardNavigationGestures = false
+
+        // 页面自己会画不透明底色（CSS 里带 prefers-color-scheme），所以 WebView
+        // 也走不透明合成：少一层透明混合，转场时每帧的合成开销更小。
+        webView.isOpaque = true
+        webView.backgroundColor = .systemBackground
+        webView.scrollView.backgroundColor = .systemBackground
+
+        // 边缘回弹会和边缘手势互相打断（iOS 15.4+ 还有 touchcancel 误触发的问题），
+        // 静态政策页也不需要回弹效果。
+        webView.scrollView.bounces = false
+        // 标签栏显隐会改变安全区；若让系统自动补内边距，滑动过程中内容会跳一下。
+        webView.scrollView.contentInsetAdjustmentBehavior = .never
+
         webView.navigationDelegate = context.coordinator
 
         context.coordinator.webView = webView
