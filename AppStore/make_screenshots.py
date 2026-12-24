@@ -138,6 +138,11 @@ def widget_card(scale):
 
 
 def main():
+    # 只重做指定的几张（--only 03,04），其余保持原样不动
+    only = None
+    if len(sys.argv) > 1 and sys.argv[1] == "--only":
+        only = set(sys.argv[2].split(","))
+
     missing = []
     for set_name, cfg in SETS.items():
         src_dir = os.path.join(SHOTS, cfg["dir"])
@@ -147,6 +152,8 @@ def main():
         scale = W / 1320
 
         for idx, (fname, title, subtitle, kind) in enumerate(SLIDES, start=1):
+            if only is not None and "%02d" % idx not in only:
+                continue
             canvas = gradient((W, H))
             draw = ImageDraw.Draw(canvas)
 

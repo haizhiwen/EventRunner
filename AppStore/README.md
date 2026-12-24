@@ -78,7 +78,7 @@ shoot() {
   run 01-templates.png -seedDemoData -tab 0
   run 02-editor.png -tab 0 -openTemplate exam
   run 03-events.png -tab 1
-  run 04-settings.png -tab 2
+  run 04-settings.png -tab 2 -scrollPrivacy YES
 }
 
 shoot "iPhone 18 Pro" /tmp/shots/1206
@@ -95,10 +95,17 @@ cp "$CONT/Documents/WidgetGallery/"*.png AppStore/WidgetRenders/
 
 # 4. 合成
 python3 AppStore/make_screenshots.py
+
+# 只重做其中几张（其余保持原样，不重新生成）
+python3 AppStore/make_screenshots.py --only 03,04
 ```
 
 > 注意：`simctl launch` 对**已运行**的 App 只是激活、不重新读取启动参数。
 > 每次切页面前必须先 `terminate`，否则所有截图都会是同一屏。
+>
+> **04-settings 需要 `-scrollPrivacy YES`**：6.1 寸屏幕放不下整个设置页，
+> 加上这个参数会自动滚到「小组件」分区顶部，让「关于」里的隐私政策入口完整露出。
+> 6.9 寸屏幕本来就放得下，滚动不生效，截出来的就是完整页面。
 
 ## 想用真机截图补充
 
