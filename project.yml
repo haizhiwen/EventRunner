@@ -38,9 +38,21 @@ targets:
         CODE_SIGN_ENTITLEMENTS: EventRunner/EventRunner.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+        # 必须写在**目标**级别：XcodeGen 默认按通用版（iPhone + iPad）在目标级别
+        # 生成 TARGETED_DEVICE_FAMILY = "1,2"，会把项目级 settings 里的同名设置
+        # 覆盖掉（项目级优先级低于目标级）。打成通用版后，App Store 会按 iPad
+        # 原生标准检查方向，要求 Info.plist 声明全部四个方向，提审直接被挡：
+        # "Invalid bundle ... to support iPad multitasking"。
+        # 本产品明确只做 iPhone，所以这里锁死 "1"。
+        TARGETED_DEVICE_FAMILY: "1"
     info:
       path: EventRunner/Info.plist
       properties:
+        # 主屏图标显示名，与商店上架名保持一致
+        #（AppStore/商店信息.md：中文「事件倒计时」/ 英文「EventRunner」，
+        #  英文名放在 en.lproj/InfoPlist.strings 里）。
+        # 注意：xcodegen generate 会按这里重写 Info.plist，直接在 Xcode 里改
+        # CFBundleDisplayName 会被下次 generate 冲掉——要改显示名必须改这一行。
         CFBundleDisplayName: 事件倒计时
         CFBundleShortVersionString: "1.0.0"
         CFBundleVersion: "1"
@@ -69,6 +81,8 @@ targets:
         PRODUCT_NAME: EventRunnerWidgetExtension
         CODE_SIGN_ENTITLEMENTS: EventRunnerWidget/EventRunnerWidget.entitlements
         SKIP_INSTALL: YES
+        # 与主 App 保持一致：iPhone only
+        TARGETED_DEVICE_FAMILY: "1"
     info:
       path: EventRunnerWidget/Info.plist
       properties:
