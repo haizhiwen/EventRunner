@@ -70,8 +70,13 @@ struct EventsView: View {
                     TemplatePickerView(model: model) { template in
                         path.append(.editor(template))
                     }
+                    // 二级页面：隐藏底部标签栏
+                    .toolbar(.hidden, for: .tabBar)
                 case .editor(let template):
-                    EventEditorView(template: template, model: model)
+                    // 推入导航栈：返回交给系统返回键，不再重复放"取消"
+                    EventEditorView(template: template, model: model, showsCancelButton: false)
+                    // 二级页面：隐藏底部标签栏
+                    .toolbar(.hidden, for: .tabBar)
                 }
             }
             .task {

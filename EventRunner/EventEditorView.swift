@@ -4,6 +4,12 @@ struct EventEditorView: View {
     let template: EventTemplate
     let model: EventsModel
 
+    /// 是否显示"取消"按钮。
+    ///
+    /// 推入导航栈时系统自带返回键，再加一个"取消"就成了两个返回入口；
+    /// 以 sheet 呈现时没有系统返回键，才需要"取消"。两种场景共用同一份表单。
+    let showsCancelButton: Bool
+
     @Environment(\.dismiss) private var dismiss
 
     @State private var title: String
@@ -12,9 +18,10 @@ struct EventEditorView: View {
     @State private var frequency: RepeatRule.Frequency
     @State private var intervalDays: Int = 1
 
-    init(template: EventTemplate, model: EventsModel) {
+    init(template: EventTemplate, model: EventsModel, showsCancelButton: Bool = true) {
         self.template = template
         self.model = model
+        self.showsCancelButton = showsCancelButton
         let now = Date()
         _title = State(initialValue: template.title)
         _startDate = State(initialValue: now)
@@ -73,8 +80,10 @@ struct EventEditorView: View {
         .navigationTitle(template.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button("取消") { dismiss() }
+            if showsCancelButton {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("取消") { dismiss() }
+                }
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button("创建") { create() }

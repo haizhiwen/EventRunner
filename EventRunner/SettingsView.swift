@@ -29,7 +29,7 @@ struct SettingsView: View {
                     NavigationLink(value: SettingsRoute.privacy) {
                         Label("隐私政策", systemImage: "hand.raised")
                     }
-                    Text("本应用不收集任何信息，隐私政策全文如下。")
+                    Text("本应用不收集任何信息，也不进行追踪。")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -39,6 +39,8 @@ struct SettingsView: View {
                 switch route {
                 case .privacy:
                     PrivacyPolicyView(url: AppInfo.privacyPolicyURL)
+                        // 二级页面：隐藏底部标签栏
+                        .toolbar(.hidden, for: .tabBar)
                 }
             }
             .task {
