@@ -23,7 +23,7 @@ struct EventEditorView: View {
         self.model = model
         self.showsCancelButton = showsCancelButton
         let now = Date()
-        _title = State(initialValue: template.title)
+        _title = State(initialValue: template.localizedTitle)
         _startDate = State(initialValue: now)
         _endDate = State(initialValue: now.addingTimeInterval(template.defaultDuration))
         _frequency = State(initialValue: .none)
@@ -33,33 +33,35 @@ struct EventEditorView: View {
     /// 事件页的模板选择页用 push 呈现（外面已经有栈）——两种场景共用同一份表单。
     var body: some View {
         Form {
-            Section("名称") {
-                TextField("事件名称", text: $title)
+            Section("editor.section.name") {
+                TextField("editor.field.title", text: $title)
             }
 
-            Section("时间") {
-                DatePicker("开始", selection: $startDate)
+            Section("editor.section.time") {
+                DatePicker("editor.start", selection: $startDate)
                 DatePicker(
-                    "结束",
+                    "editor.end",
                     selection: $endDate,
                     in: startDate...Date.distantFuture
                 )
                 if template.kind == .countUpTimer {
-                    Text("正计时事件会从开始时刻往后累计。")
+                    Text("editor.countUpHint")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
 
             if template.supportsRepeating {
-                Section("重复") {
-                    Picker("频率", selection: $frequency) {
+                Section("editor.section.repeat") {
+                    Picker("editor.frequency", selection: $frequency) {
                         ForEach(RepeatRule.Frequency.allCases) { option in
-                            Text(option.displayName).tag(option)
+                            Text(L10n.key(option.displayName)).tag(option)
                         }
                     }
                     if frequency == .everyNDays {
-                        Stepper("每 \(intervalDays) 天", value: $intervalDays, in: 1...90)
+                        Stepper(value: $intervalDays, in: 1...90) {
+                            Text(L10n.string("editor.everyNDays", intervalDays))
+                        }
                     }
                 }
             }
@@ -69,24 +71,26 @@ struct EventEditorView: View {
                     Image(systemName: template.symbol)
                         .foregroundStyle(template.accent.color)
                     VStack(alignment: .leading) {
-                        Text(template.title).font(.headline)
-                        Text(template.detail).font(.caption).foregroundStyle(.secondary)
+                        Text(L10n.key(template.title)).font(.headline)
+                        Text(L10n.key(template.detail)).font(.caption).foregroundStyle(.secondary)
                     }
                 }
             } header: {
-                Text("预览")
+                Text("editor.preview")
             }
         }
-        .navigationTitle(template.title)
+        // 注意：这里必须给「已解析好的文案」，不能给 template.title（那是 key）。
+        // navigationTitle 收到 String 会走 StringProtocol 重载，直接把 key 当字面文本显示出来。
+        .navigationTitle(template.localizedTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if showsCancelButton {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("取消") { dismiss() }
+                    Button("editor.cancel") { dismiss() }
                 }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button("创建") { create() }
+                Button("editor.create") { create() }
             }
         }
     }
@@ -99,7 +103,7 @@ struct EventEditorView: View {
         )
         let instance = EventInstance(
             templateID: template.id,
-            title: title.trimmingCharacters(in: .whitespaces).isEmpty ? template.title : title,
+            title: title.trimmingCharacters(in: .whitespaces).isEmpty ? template.localizedTitle : title,
             symbol: template.symbol,
             accent: template.accent,
             kind: template.kind,

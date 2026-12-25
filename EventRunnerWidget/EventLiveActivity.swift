@@ -31,7 +31,7 @@ struct EventLiveActivityWidget: Widget {
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     HStack {
-                        Text("剩余")
+                        Text("widget.remaining")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                         timerText(context)

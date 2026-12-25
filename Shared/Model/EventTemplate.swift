@@ -19,14 +19,19 @@ struct EventTemplate: Identifiable, Codable, Hashable, Sendable {
     let supportsRepeating: Bool
     /// 免费版还是付费版才可见。
     let isPremium: Bool
+
+    /// 本地化后的标题与描述。title/detail 存的是本地化 key，
+    /// 真正创建事件时会把当时的文案固化进 EventInstance.title。
+    var localizedTitle: String { L10n.string(title) }
+    var localizedDetail: String { L10n.string(detail) }
 }
 
 enum TemplateCatalog {
     static let all: [EventTemplate] = [
         EventTemplate(
             id: "exam",
-            title: "考试倒计时",
-            detail: "倒到开考时刻，自动推算入场时间",
+            title: "template.exam.title",
+            detail: "template.exam.detail",
             symbol: "calendar.badge.clock",
             kind: .countdownToDate,
             accent: .indigo,
@@ -37,8 +42,8 @@ enum TemplateCatalog {
         ),
         EventTemplate(
             id: "class",
-            title: "下节课",
-            detail: "课程、航班、会议开场倒计时",
+            title: "template.class.title",
+            detail: "template.class.detail",
             symbol: "clock.badge",
             kind: .countdownToDate,
             accent: .blue,
@@ -49,8 +54,8 @@ enum TemplateCatalog {
         ),
         EventTemplate(
             id: "medication",
-            title: "服药提醒",
-            detail: "完成一次自动续到下一轮",
+            title: "template.medication.title",
+            detail: "template.medication.detail",
             symbol: "pills",
             kind: .intervalTimer,
             accent: .teal,
@@ -61,8 +66,8 @@ enum TemplateCatalog {
         ),
         EventTemplate(
             id: "feeding",
-            title: "宝宝喂养",
-            detail: "喂养与睡眠间隔，成长记录",
+            title: "template.feeding.title",
+            detail: "template.feeding.detail",
             symbol: "drop.fill",
             kind: .intervalTimer,
             accent: .pink,
@@ -73,8 +78,8 @@ enum TemplateCatalog {
         ),
         EventTemplate(
             id: "rest",
-            title: "组间休息",
-            detail: "训练组之间的休息计时",
+            title: "template.rest.title",
+            detail: "template.rest.detail",
             symbol: "figure.run",
             kind: .intervalTimer,
             accent: .green,
@@ -85,8 +90,8 @@ enum TemplateCatalog {
         ),
         EventTemplate(
             id: "ferment",
-            title: "发酵 / 静置",
-            detail: "正计时，记录已经过去多久",
+            title: "template.ferment.title",
+            detail: "template.ferment.detail",
             symbol: "hourglass",
             kind: .countUpTimer,
             accent: .orange,
@@ -97,8 +102,8 @@ enum TemplateCatalog {
         ),
         EventTemplate(
             id: "pet",
-            title: "宠物用药",
-            detail: "猫狗驱虫、喂药周期",
+            title: "template.pet.title",
+            detail: "template.pet.detail",
             symbol: "pawprint.fill",
             kind: .intervalTimer,
             accent: .purple,
@@ -109,8 +114,8 @@ enum TemplateCatalog {
         ),
         EventTemplate(
             id: "custom",
-            title: "自定义事件",
-            detail: "任何你自己的倒计时或计时",
+            title: "template.custom.title",
+            detail: "template.custom.detail",
             symbol: "plus.circle.fill",
             kind: .countdownToDate,
             accent: .red,

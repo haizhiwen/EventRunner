@@ -7,7 +7,7 @@ import WidgetKit
 /// 小组件可选择的事件实体。
 @available(iOS 17.0, *)
 struct EventEntity: AppEntity, Identifiable, Hashable {
-    static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "事件")
+    static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "intent.entity.event")
     static var defaultQuery = EventEntityQuery()
 
     var id: UUID
@@ -58,10 +58,10 @@ struct EventEntityQuery: EntityQuery {
 /// 小组件配置：用户在长按小组件里选要显示哪个事件。
 @available(iOS 17.0, *)
 struct SelectEventIntent: WidgetConfigurationIntent {
-    static var title: LocalizedStringResource = "选择事件"
-    static var description = IntentDescription("选择要在小组件上显示的事件。")
+    static var title: LocalizedStringResource = "intent.select.title"
+    static var description = IntentDescription("intent.select.desc")
 
-    @Parameter(title: "事件")
+    @Parameter(title: "intent.entity.event")
     var event: EventEntity?
 
     init() {}
@@ -75,11 +75,11 @@ struct SelectEventIntent: WidgetConfigurationIntent {
 
 /// 完成指定事件。
 struct CompleteEventIntent: AppIntent {
-    static var title: LocalizedStringResource = "完成事件"
-    static var description = IntentDescription("标记事件已完成；周期事件会自动进入下一轮。")
+    static var title: LocalizedStringResource = "intent.complete.title"
+    static var description = IntentDescription("intent.complete.desc")
     static var openAppWhenRun = false
 
-    @Parameter(title: "事件")
+    @Parameter(title: "intent.entity.event")
     var eventID: String
 
     init() {}
@@ -98,8 +98,8 @@ struct CompleteEventIntent: AppIntent {
 
 /// 完成当前最紧急的活动事件。给控制中心控件用，不需要带参数。
 struct CompleteNextEventIntent: AppIntent {
-    static var title: LocalizedStringResource = "完成下一个事件"
-    static var description = IntentDescription("完成当前最紧急的活动事件。")
+    static var title: LocalizedStringResource = "intent.completeNext.title"
+    static var description = IntentDescription("intent.completeNext.desc")
     static var openAppWhenRun = false
 
     init() {}
@@ -115,14 +115,14 @@ struct CompleteNextEventIntent: AppIntent {
 
 /// 推迟事件。
 struct SnoozeEventIntent: AppIntent {
-    static var title: LocalizedStringResource = "推迟事件"
-    static var description = IntentDescription("把事件的结束时间往后推。")
+    static var title: LocalizedStringResource = "intent.snooze.title"
+    static var description = IntentDescription("intent.snooze.desc")
     static var openAppWhenRun = false
 
-    @Parameter(title: "事件")
+    @Parameter(title: "intent.entity.event")
     var eventID: String
 
-    @Parameter(title: "分钟")
+    @Parameter(title: "intent.minutes")
     var minutes: Int
 
     init() {}
@@ -142,11 +142,11 @@ struct SnoozeEventIntent: AppIntent {
 
 /// 启动事件（激活 + 拉起实时活动）。
 struct StartEventIntent: AppIntent {
-    static var title: LocalizedStringResource = "开始事件"
-    static var description = IntentDescription("激活事件并显示实时活动。")
+    static var title: LocalizedStringResource = "intent.start.title"
+    static var description = IntentDescription("intent.start.desc")
     static var openAppWhenRun = false
 
-    @Parameter(title: "事件")
+    @Parameter(title: "intent.entity.event")
     var eventID: String
 
     init() {}

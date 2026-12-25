@@ -44,8 +44,8 @@ struct CountdownWidget: Widget {
         ) { entry in
             CountdownWidgetView(family: nil, entry: entry)
         }
-        .configurationDisplayName("事件倒计时")
-        .description("在主屏上跟踪事件倒计时，可以直接完成或推迟。")
+        .configurationDisplayName("widget.displayName")
+        .description("widget.description")
     }
 
     /// iOS 27 新增竖版大尺寸家族。

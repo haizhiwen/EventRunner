@@ -4,7 +4,7 @@ import WidgetKit
 extension SnapshotEvent {
     static let placeholder = SnapshotEvent(
         id: UUID(),
-        title: "服药提醒",
+        title: L10n.string("template.medication.title"),
         symbol: "pills",
         accent: .teal,
         kind: .intervalTimer,
@@ -136,7 +136,7 @@ struct CountdownWidgetView: View {
                 Text(event.title).font(.headline).lineLimit(1)
                 Spacer()
                 if event.counter > 0 {
-                    Text("已完成 \(event.counter) 次")
+                    Text(L10n.string("widget.completedTimes", event.counter))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -196,7 +196,7 @@ struct CountdownWidgetView: View {
             Image(systemName: "plus.circle.dashed")
                 .font(.title2)
                 .foregroundStyle(.secondary)
-            Text("添加一个事件")
+            Text("widget.addEvent")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -211,7 +211,7 @@ struct CountdownWidgetView: View {
                 if compact {
                     Image(systemName: "checkmark.circle.fill")
                 } else {
-                    Label("完成", systemImage: "checkmark.circle.fill")
+                    Label("widget.done", systemImage: "checkmark.circle.fill")
                 }
             }
             .font(.body.weight(.medium))
@@ -219,7 +219,7 @@ struct CountdownWidgetView: View {
             .foregroundStyle(event.accent.color)
 
             Button(intent: SnoozeEventIntent(eventID: event.id, minutes: 10)) {
-                Label("推迟 10 分钟", systemImage: "clock.arrow.circlepath")
+                Label("widget.snooze", systemImage: "clock.arrow.circlepath")
                     .labelStyle(.iconOnly)
                     .font(.body.weight(.medium))
             }

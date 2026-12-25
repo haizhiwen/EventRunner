@@ -49,7 +49,7 @@ targets:
       path: EventRunner/Info.plist
       properties:
         # 主屏图标显示名，与商店上架名保持一致
-        #（AppStore/商店信息.md：中文「事件倒计时」/ 英文「EventRunner」，
+        #（AppStore/商店信息.md：中文「事件倒计时」/ 英文「TimerRun」，
         #  英文名放在 en.lproj/InfoPlist.strings 里）。
         # 注意：xcodegen generate 会按这里重写 Info.plist，直接在 Xcode 里改
         # CFBundleDisplayName 会被下次 generate 冲掉——要改显示名必须改这一行。

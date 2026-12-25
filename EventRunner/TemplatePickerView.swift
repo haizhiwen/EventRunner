@@ -12,7 +12,7 @@ struct TemplatePickerView: View {
         ScrollView {
             TemplateGrid(templates: model.templates, onSelect: onSelect)
         }
-        .navigationTitle("选择模板")
+        .navigationTitle("picker.title")
         .navigationBarTitleDisplayMode(.inline)
     }
 }

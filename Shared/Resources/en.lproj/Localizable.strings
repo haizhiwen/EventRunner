@@ -1,0 +1,129 @@
+/* Localized strings (English).
+   Keys are dotted English identifiers so they stay easy to search.
+   The Simplified Chinese counterpart lives in zh-Hans.lproj/Localizable.strings —
+   both files must have exactly the same keys. */
+
+/* Tabs */
+"tab.templates" = "Templates";
+"tab.events" = "Events";
+"tab.settings" = "Settings";
+
+/* Template library */
+"templates.title" = "Scenario Templates";
+"templates.pro" = "PRO";
+"picker.title" = "Choose a Template";
+
+/* Scenario templates */
+"template.exam.title" = "Exam Countdown";
+"template.exam.detail" = "Counts down to the exam and works out when to leave";
+"template.class.title" = "Next Class";
+"template.class.detail" = "Countdown to a class, flight or meeting";
+"template.medication.title" = "Medication";
+"template.medication.detail" = "Rolls over to the next round when you finish one";
+"template.feeding.title" = "Baby Feeding";
+"template.feeding.detail" = "Feeding and sleep intervals, a growth log";
+"template.rest.title" = "Workout Rest";
+"template.rest.detail" = "Rest timer between workout sets";
+"template.ferment.title" = "Fermenting / Resting";
+"template.ferment.detail" = "Counts up to show how long it has passed";
+"template.pet.title" = "Pet Medication";
+"template.pet.detail" = "Deworming and medication cycles for cats and dogs";
+"template.custom.title" = "Custom Event";
+"template.custom.detail" = "Any countdown or timer you need";
+
+/* Time models and repeat rules */
+"kind.countdown" = "Countdown to a Moment";
+"kind.repeating" = "Repeating";
+"kind.countUp" = "Count Up";
+"repeat.none" = "Never";
+"repeat.daily" = "Daily";
+"repeat.everyNDays" = "Every N Days";
+"repeat.weekly" = "Weekly";
+
+/* Editor */
+"editor.section.name" = "Name";
+"editor.field.title" = "Event Name";
+"editor.section.time" = "Time";
+"editor.start" = "Start";
+"editor.end" = "End";
+"editor.countUpHint" = "Count-up events accumulate from the start time.";
+"editor.section.repeat" = "Repeat";
+"editor.frequency" = "Frequency";
+"editor.everyNDays" = "Every %d Days";
+"editor.preview" = "Preview";
+"editor.cancel" = "Cancel";
+"editor.create" = "Create";
+
+/* Events list */
+"events.title" = "My Events";
+"events.empty.title" = "No Events Yet";
+"events.empty.hint" = "Pick a scenario template to get started.";
+"events.empty.action" = "Choose a Template";
+"events.add" = "Add Event";
+"events.delete" = "Delete";
+"events.done" = "Done";
+
+/* Settings */
+"settings.title" = "Settings";
+"settings.section.reminders" = "Reminders";
+"settings.toggle.notifications" = "Local Notifications";
+"settings.permission" = "Notification Permission";
+"settings.openSystemSettings" = "Open Notification Settings";
+"settings.localOnlyHint" = "Local notifications are the only reliable channel with no server.";
+"settings.section.widgets" = "Widgets";
+"settings.widget.home" = "Home Screen widget: long-press the Home Screen and add \"%@\"";
+"settings.widget.liveActivity" = "Lock Screen & Dynamic Island: a Live Activity appears when an event starts";
+"settings.widget.controlCenter" = "Control Center: add the \"Finish Next Event\" control";
+"settings.liveActivityHint" = "Live Activities are driven by the device clock and are kept for up to 8 hours.";
+"settings.section.about" = "About";
+"settings.version" = "Version";
+"settings.data" = "Data";
+"settings.data.value" = "Stored on this device only";
+"settings.privacy" = "Privacy Policy";
+"settings.privacyHint" = "This app collects no information and does no tracking.";
+"settings.section.language" = "Language";
+"settings.language.system" = "Match System";
+"settings.language.zhHans" = "简体中文";
+"settings.language.en" = "English";
+"settings.language.hint" = "Takes effect immediately — no restart needed. To change the name shown under the Home Screen icon as well, pick the same language in Settings → App → Language.";
+
+/* Notification permission states */
+"permission.authorized" = "Allowed";
+"permission.provisional" = "Quiet Delivery Only";
+"permission.denied" = "Denied";
+"permission.ephemeral" = "Temporary";
+"permission.notDetermined" = "Not Asked Yet";
+"permission.unknown" = "Unknown";
+
+/* Privacy policy page */
+"privacy.title" = "Privacy Policy";
+"privacy.openSafari" = "Open in Safari";
+
+/* Local notification */
+"notification.body" = "Time's up";
+
+/* Widget and Live Activity */
+"widget.displayName" = "TimerRun";
+"widget.description" = "Track event countdowns on your Home Screen and finish or snooze them right there.";
+"widget.done" = "Done";
+"widget.snooze" = "Snooze 10 min";
+"widget.remaining" = "Left";
+"widget.addEvent" = "Add an event";
+"widget.completedTimes" = "%d completed";
+
+/* App Intents */
+"intent.entity.event" = "Event";
+"intent.select.title" = "Choose an Event";
+"intent.select.desc" = "Choose the event to show on the widget.";
+"intent.complete.title" = "Complete Event";
+"intent.complete.desc" = "Mark the event as done; repeating events roll over automatically.";
+"intent.completeNext.title" = "Finish Next Event";
+"intent.completeNext.desc" = "Finish the most urgent active event.";
+"intent.snooze.title" = "Snooze Event";
+"intent.snooze.desc" = "Push the end time of the event later.";
+"intent.minutes" = "Minutes";
+"intent.start.title" = "Start Event";
+"intent.start.desc" = "Activate the event and show a Live Activity.";
+
+/* 倒计时单位 */
+"countdown.dayUnit" = "d";

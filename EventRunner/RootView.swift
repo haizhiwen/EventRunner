@@ -4,22 +4,30 @@ struct RootView: View {
     @State private var model = EventsModel()
     @State private var selection: Int = 0
 
+    /// 语言切换器。切换后要重建视图层级，已经解析过的本地化字符串才会换语言。
+    @StateObject private var language = LanguageManager.shared
+
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         TabView(selection: $selection) {
             TemplatesView(model: model)
-                .tabItem { Label("模板", systemImage: "square.grid.2x2") }
+                .tabItem { Label("tab.templates", systemImage: "square.grid.2x2") }
                 .tag(0)
 
             EventsView(model: model)
-                .tabItem { Label("事件", systemImage: "list.bullet") }
+                .tabItem { Label("tab.events", systemImage: "list.bullet") }
                 .tag(1)
 
             SettingsView(model: model)
-                .tabItem { Label("设置", systemImage: "gearshape") }
+                .tabItem { Label("tab.settings", systemImage: "gearshape") }
                 .tag(2)
         }
+        // 切换语言后重建整棵视图树：SwiftUI 解析过的本地化字符串不会自动刷新。
+        // 选中的标签页绑定在 RootView 上，重建 TabView 不会把它重置回第一个。
+        .id(language.current)
+        // 日期、时间、星期跟随语言一起变。
+        .environment(\.locale, Locale(identifier: language.current.localeIdentifier))
         .task {
             // 通知权限不在这里申请：系统弹窗会阻塞整个启动流程，
             // 而且 Apple 的最佳实践是"上下文触发"——用户创建第一个事件时再问。

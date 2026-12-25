@@ -22,6 +22,7 @@
 2) 编辑页：填写名称、起止时间、重复规则（每天 / 每隔 N 天 / 每周），点右上角「创建」。
 3) 事件列表：底部「事件」标签页可看到全部事件，点击右侧圆形按钮即可完成或重新开始，
    左滑可删除或直接完成。
+   界面支持简体中文与英文，可在「设置 → 语言」随时切换，切换后立即生效。
 4) 主屏小组件：长按 iPhone 主屏空白处 → 左上角「+」→ 搜索「事件倒计时」→
    选择「事件倒计时」小组件 → 添加。可选择小 / 中 / 大尺寸。
    小组件上可直接点「完成」或「推迟 10 分钟」，无需打开 App。
@@ -65,23 +66,30 @@ All events created by the user are stored only on the device (App sandbox + App 
 container). We collect, upload and share no personal information, and we do not track.
 There is therefore no server-side functionality for the reviewer to sign into.
 
+【Interface language】
+The app supports English and Simplified Chinese. You can switch between them at any
+time in Settings → Language; the change takes effect immediately, with no restart.
+
 【Main features and how to exercise them】
 1) Template library: on launch you will see 8 scenario templates (exam countdown,
    next class, medication reminder, baby feeding, workout rest, fermenting/resting,
    pet medication, custom). Tap any template to open the editor.
 2) Editor: enter a title, start/end time, and repeat rule (daily / every N days /
    weekly), then tap "Create" at the top right.
-3) Event list: the "事件 / Events" tab lists every event. Tap the round button on the
-   right to complete or restart an event; swipe left to delete or complete.
+3) Event list: the "Events" tab lists every event (it is labeled "事件" on a
+   Chinese-language device). Tap the round button on the right to complete or restart
+   an event; swipe left to delete or complete.
 4) Home Screen widget: long-press an empty area of the Home Screen → tap "+" at the
-   top left → search for "事件倒计时" → choose the "事件倒计时" widget → Add.
+   top left → search for "TimerRun" → choose the "TimerRun" widget → Add.
+   (On a Chinese-language device the app and widget are named "事件倒计时".)
    Small, medium and large sizes are available. You can tap "Done" or "Snooze 10 min"
    directly on the widget without opening the app.
 5) Lock Screen Live Activity: once you create and start an event, a Live Activity
    appears on the Lock Screen and in the Dynamic Island. Tap the checkmark inside the
    Live Activity to complete the event.
 6) Control Center widget: Settings → Control Center → add a control → search for
-   "完成下一个事件" → Add. Tapping it completes the most urgent active event.
+   "Finish Next Event" → Add (it is labeled "完成下一个事件" on a Chinese-language
+   device). Tapping it completes the most urgent active event.
 
 【About widgets and Live Activities】
 • Live Activities are used only to display the countdown of an event the user

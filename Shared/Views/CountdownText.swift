@@ -23,7 +23,7 @@ struct CountdownText: View {
         if days > 0 {
             HStack(alignment: .firstTextBaseline, spacing: 3) {
                 Text("\(days)")
-                Text("天")
+                Text("countdown.dayUnit")
                     .font(.system(size: dayUnitSize, weight: .bold, design: .rounded))
                     .foregroundStyle(.secondary)
                 Text(timerInterval: range, countsDown: countsDown)

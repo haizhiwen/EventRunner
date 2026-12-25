@@ -18,11 +18,11 @@ struct EventsView: View {
             Group {
                 if model.instances.isEmpty {
                     ContentUnavailableView {
-                        Label("还没有事件", systemImage: "tray")
+                        Label("events.empty.title", systemImage: "tray")
                     } description: {
-                        Text("挑一个场景模板就能开始。")
+                        Text("events.empty.hint")
                     } actions: {
-                        Button("选择模板") { path.append(.picker) }
+                        Button("events.empty.action") { path.append(.picker) }
                             .buttonStyle(.borderedProminent)
                     }
                 } else {
@@ -44,12 +44,12 @@ struct EventsView: View {
                                             await model.delete(instance)
                                         }
                                     } label: {
-                                        Label("删除", systemImage: "trash")
+                                        Label("events.delete", systemImage: "trash")
                                     }
                                     Button {
                                         Task { await model.complete(instance) }
                                     } label: {
-                                        Label("完成", systemImage: "checkmark")
+                                        Label("events.done", systemImage: "checkmark")
                                     }
                                     .tint(instance.accent.color)
                                 }
@@ -63,7 +63,7 @@ struct EventsView: View {
                     }
                 }
             }
-            .navigationTitle("我的事件")
+            .navigationTitle("events.title")
             .navigationDestination(for: EventsRoute.self) { route in
                 switch route {
                 case .picker:
@@ -128,7 +128,7 @@ struct AddEventRow: View {
                         in: RoundedRectangle(cornerRadius: 11)
                     )
 
-                Text("添加事件")
+                Text("events.add")
                     .font(.headline)
                     .foregroundStyle(Color.accentColor)
 

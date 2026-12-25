@@ -9,6 +9,10 @@ struct SettingsView: View {
     @State private var authorizationStatus: UNAuthorizationStatus = .notDetermined
     @State private var path: [SettingsRoute] = []
 
+    /// 语言选择。切换后 LanguageManager 会重建视图树，这里跟着它走。
+    @ObservedObject private var language = LanguageManager.shared
+    @State private var languageSelection: AppLanguage = LanguageManager.shared.current
+
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
@@ -16,48 +20,68 @@ struct SettingsView: View {
         NavigationStack(path: $path) {
             ScrollViewReader { proxy in
                 Form {
-                    Section("提醒") {
-                        Toggle("到点本地通知", isOn: $notificationsEnabled)
+                    Section("settings.section.reminders") {
+                        Toggle("settings.toggle.notifications", isOn: $notificationsEnabled)
                             .onChange(of: notificationsEnabled) { _, newValue in
                                 Task {
                                     await NotificationScheduler.setEnabled(newValue)
                                     await NotificationScheduler.resync(with: model.instances)
                                 }
                             }
-                        LabeledContent("通知权限", value: authorizationText)
+                        LabeledContent("settings.permission", value: authorizationText)
                         if authorizationStatus == .denied {
-                            Button("去系统设置开启通知") { openSystemSettings() }
+                            Button("settings.openSystemSettings") { openSystemSettings() }
                                 .font(.callout)
                         }
-                        Text("本地通知是零服务器方案下唯一可靠的提醒通道。")
+                        Text("settings.localOnlyHint")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
 
-                    Section("小组件") {
-                        Label("主屏小组件：长按主屏添加「事件倒计时」", systemImage: "square.grid.2x2")
-                        Label("锁屏与灵动岛：事件开始后自动出现实时活动", systemImage: "bolt.badge.clock")
-                        Label("控制中心：添加「完成下一个事件」控件", systemImage: "switch.2")
-                        Text("实时活动由本地时间驱动，事件结束后最长保留 8 小时。")
+                    Section("settings.section.widgets") {
+                        Label(title: {
+                            Text(L10n.string("settings.widget.home", AppInfo.displayName))
+                        }, icon: {
+                            Image(systemName: "square.grid.2x2")
+                        })
+                        Label("settings.widget.liveActivity", systemImage: "bolt.badge.clock")
+                        Label("settings.widget.controlCenter", systemImage: "switch.2")
+                        Text("settings.liveActivityHint")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                     .id("widgetSection")
 
-                    Section("关于") {
-                        LabeledContent("版本", value: "1.0 (1)")
-                        LabeledContent("数据", value: "全部保存在本机")
+                    Section("settings.section.about") {
+                        LabeledContent("settings.version", value: "1.0 (1)")
+                        LabeledContent("settings.data", value: L10n.string("settings.data.value"))
                         NavigationLink(value: SettingsRoute.privacy) {
-                            Label("隐私政策", systemImage: "hand.raised")
+                            Label("settings.privacy", systemImage: "hand.raised")
                         }
                         .id("privacyRow")
                         // 提示放在「隐私政策」行之后，所以不能写"全文如下"——这里只陈述事实。
-                        Text("本应用不收集任何信息，也不进行追踪。")
+                        Text("settings.privacyHint")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    // 语言单独一块：不加分区标题，避免和 Picker 自己的标题重复成两行「语言」。
+                    Section {
+                        Picker("settings.section.language", selection: $languageSelection) {
+                            ForEach(AppLanguage.allCases) { option in
+                                Text(L10n.key(option.localizationKey)).tag(option)
+                            }
+                        }
+                        .pickerStyle(.navigationLink)
+                        .onChange(of: languageSelection) { _, newValue in
+                            language.select(newValue)
+                        }
+                        Text("settings.language.hint")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                 }
-                .navigationTitle("设置")
+                .navigationTitle("settings.title")
                 .navigationDestination(for: SettingsRoute.self) { route in
                     switch route {
                     case .privacy:
@@ -109,12 +133,12 @@ struct SettingsView: View {
 
     private var authorizationText: String {
         switch authorizationStatus {
-        case .authorized: "已允许"
-        case .provisional: "仅静默推送"
-        case .denied: "已拒绝"
-        case .ephemeral: "临时允许"
-        case .notDetermined: "尚未询问"
-        @unknown default: "未知"
+        case .authorized: L10n.string("permission.authorized")
+        case .provisional: L10n.string("permission.provisional")
+        case .denied: L10n.string("permission.denied")
+        case .ephemeral: L10n.string("permission.ephemeral")
+        case .notDetermined: L10n.string("permission.notDetermined")
+        @unknown default: L10n.string("permission.unknown")
         }
     }
 

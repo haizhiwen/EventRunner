@@ -11,7 +11,7 @@ struct TemplatesView: View {
                     editing = template
                 }
             }
-            .navigationTitle("场景模板")
+            .navigationTitle("templates.title")
             .sheet(item: $editing) { template in
                 NavigationStack {
                     EventEditorView(template: template, model: model)
@@ -63,10 +63,10 @@ struct TemplateCard: View {
                 .foregroundStyle(template.accent.color)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(template.title)
+                Text(L10n.key(template.title))
                     .font(.headline)
                     .foregroundStyle(.primary)
-                Text(template.detail)
+                Text(L10n.key(template.detail))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
@@ -76,7 +76,7 @@ struct TemplateCard: View {
             Spacer(minLength: 0)
 
             HStack(spacing: 6) {
-                Text(template.kind.displayName)
+                Text(L10n.key(template.kind.displayName))
                     .font(.caption2)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)

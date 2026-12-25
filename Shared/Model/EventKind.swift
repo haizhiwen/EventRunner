@@ -12,11 +12,12 @@ enum EventKind: String, Codable, CaseIterable, Sendable, Identifiable {
 
     var id: String { rawValue }
 
+    /// 本地化 key，实际文案见 Localizable.strings。
     var displayName: String {
         switch self {
-        case .countdownToDate: "定点倒计时"
-        case .intervalTimer: "周期重复"
-        case .countUpTimer: "正计时"
+        case .countdownToDate: "kind.countdown"
+        case .intervalTimer: "kind.repeating"
+        case .countUpTimer: "kind.countUp"
         }
     }
 

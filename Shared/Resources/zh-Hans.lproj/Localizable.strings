@@ -1,0 +1,128 @@
+/* 本地化文案（简体中文）。
+   键名用英文点号分层，方便检索。
+   英文版在 en.lproj/Localizable.strings，两个文件的键必须完全一致。 */
+
+/* 标签页 */
+"tab.templates" = "模板";
+"tab.events" = "事件";
+"tab.settings" = "设置";
+
+/* 模板库 */
+"templates.title" = "场景模板";
+"templates.pro" = "PRO";
+"picker.title" = "选择模板";
+
+/* 场景模板 */
+"template.exam.title" = "考试倒计时";
+"template.exam.detail" = "倒到开考时刻，自动推算入场时间";
+"template.class.title" = "下节课";
+"template.class.detail" = "课程、航班、会议开场倒计时";
+"template.medication.title" = "服药提醒";
+"template.medication.detail" = "完成一次自动续到下一轮";
+"template.feeding.title" = "宝宝喂养";
+"template.feeding.detail" = "喂养与睡眠间隔，成长记录";
+"template.rest.title" = "组间休息";
+"template.rest.detail" = "训练组之间的休息计时";
+"template.ferment.title" = "发酵 / 静置";
+"template.ferment.detail" = "正计时，记录已经过去多久";
+"template.pet.title" = "宠物用药";
+"template.pet.detail" = "猫狗驱虫、喂药周期";
+"template.custom.title" = "自定义事件";
+"template.custom.detail" = "任何你自己的倒计时或计时";
+
+/* 时间模型与重复规则 */
+"kind.countdown" = "定点倒计时";
+"kind.repeating" = "周期重复";
+"kind.countUp" = "正计时";
+"repeat.none" = "不重复";
+"repeat.daily" = "每天";
+"repeat.everyNDays" = "每隔 N 天";
+"repeat.weekly" = "每周";
+
+/* 编辑页 */
+"editor.section.name" = "名称";
+"editor.field.title" = "事件名称";
+"editor.section.time" = "时间";
+"editor.start" = "开始";
+"editor.end" = "结束";
+"editor.countUpHint" = "正计时事件会从开始时刻往后累计。";
+"editor.section.repeat" = "重复";
+"editor.frequency" = "频率";
+"editor.everyNDays" = "每 %d 天";
+"editor.preview" = "预览";
+"editor.cancel" = "取消";
+"editor.create" = "创建";
+
+/* 事件列表 */
+"events.title" = "我的事件";
+"events.empty.title" = "还没有事件";
+"events.empty.hint" = "挑一个场景模板就能开始。";
+"events.empty.action" = "选择模板";
+"events.add" = "添加事件";
+"events.delete" = "删除";
+"events.done" = "完成";
+
+/* 设置页 */
+"settings.title" = "设置";
+"settings.section.reminders" = "提醒";
+"settings.toggle.notifications" = "到点本地通知";
+"settings.permission" = "通知权限";
+"settings.openSystemSettings" = "去系统设置开启通知";
+"settings.localOnlyHint" = "本地通知是零服务器方案下唯一可靠的提醒通道。";
+"settings.section.widgets" = "小组件";
+"settings.widget.home" = "主屏小组件：长按主屏添加「%@」";
+"settings.widget.liveActivity" = "锁屏与灵动岛：事件开始后自动出现实时活动";
+"settings.widget.controlCenter" = "控制中心：添加「完成下一个事件」控件";
+"settings.liveActivityHint" = "实时活动由本地时间驱动，事件结束后最长保留 8 小时。";
+"settings.section.about" = "关于";
+"settings.version" = "版本";
+"settings.data" = "数据";
+"settings.data.value" = "全部保存在本机";
+"settings.privacy" = "隐私政策";
+"settings.privacyHint" = "本应用不收集任何信息，也不进行追踪。";
+"settings.section.language" = "语言";
+"settings.language.system" = "跟随系统";
+"settings.language.zhHans" = "简体中文";
+"settings.language.en" = "English";
+"settings.language.hint" = "切换后立即生效，无需重启。若要主屏图标的名称也跟着变，请在系统「设置 → App → 语言」里同样选一次。";
+
+/* 通知权限状态 */
+"permission.authorized" = "已允许";
+"permission.provisional" = "仅静默推送";
+"permission.denied" = "已拒绝";
+"permission.ephemeral" = "临时允许";
+"permission.notDetermined" = "尚未询问";
+"permission.unknown" = "未知";
+
+/* 隐私政策页 */
+"privacy.title" = "隐私政策";
+"privacy.openSafari" = "在 Safari 中打开";
+
+/* 本地通知 */
+"notification.body" = "时间到了";
+
+/* 小组件与实时活动 */
+"widget.displayName" = "事件倒计时";
+"widget.description" = "在主屏上跟踪事件倒计时，可以直接完成或推迟。";
+"widget.done" = "完成";
+"widget.snooze" = "推迟 10 分钟";
+"widget.remaining" = "剩余";
+"widget.addEvent" = "添加一个事件";
+"widget.completedTimes" = "已完成 %d 次";
+
+/* App Intent */
+"intent.entity.event" = "事件";
+"intent.select.title" = "选择事件";
+"intent.select.desc" = "选择要在小组件上显示的事件。";
+"intent.complete.title" = "完成事件";
+"intent.complete.desc" = "标记事件已完成；周期事件会自动进入下一轮。";
+"intent.completeNext.title" = "完成下一个事件";
+"intent.completeNext.desc" = "完成当前最紧急的活动事件。";
+"intent.snooze.title" = "推迟事件";
+"intent.snooze.desc" = "把事件的结束时间往后推。";
+"intent.minutes" = "分钟";
+"intent.start.title" = "开始事件";
+"intent.start.desc" = "激活事件并显示实时活动。";
+
+/* 倒计时单位 */
+"countdown.dayUnit" = "天";

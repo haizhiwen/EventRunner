@@ -26,7 +26,7 @@ App Store Connect → **My Apps** → 左上角 **+** → **New App**
 
 | 字段 | 填什么 | 注意 |
 |---|---|---|
-| Name | `事件倒计时` | 也就是商店显示的名字，改名要重新提审 |
+| Name | `事件倒计时` | 也就是商店显示的名字，改名要重新提审。英文版 Name 填 `TimerRun`（`商店信息.md` → `en.name`） |
 | Subtitle | `主屏小组件 · 实时活动 · 到点提醒` | ≤30 字符 |
 | Primary Language | **简体中文** | 决定下面所有字段默认填哪一版 |
 | Bundle ID | 下拉选 `com.opcyj.eventrunner` | **必须从下拉选**，手输会报错 |

@@ -75,7 +75,7 @@ enum NotificationScheduler {
         let center = UNUserNotificationCenter.current()
         let content = UNMutableNotificationContent()
         content.title = instance.title
-        content.body = "时间到了"
+        content.body = L10n.string("notification.body")
         content.sound = .default
 
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)

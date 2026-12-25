@@ -25,7 +25,7 @@ struct PrivacyPolicyView: View {
                 ProgressView()
             }
         }
-        .navigationTitle("隐私政策")
+        .navigationTitle("privacy.title")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -34,7 +34,7 @@ struct PrivacyPolicyView: View {
                 } label: {
                     Image(systemName: "safari")
                 }
-                .accessibilityLabel("在 Safari 中打开")
+                .accessibilityLabel("privacy.openSafari")
             }
         }
     }

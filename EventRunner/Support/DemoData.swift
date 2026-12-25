@@ -19,7 +19,7 @@ enum DemoData {
             guard let template = TemplateCatalog.template(id: id) else { continue }
             let instance = EventInstance(
                 templateID: template.id,
-                title: template.title,
+                title: template.localizedTitle,
                 symbol: template.symbol,
                 accent: template.accent,
                 kind: template.kind,

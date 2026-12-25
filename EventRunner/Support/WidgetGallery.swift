@@ -28,7 +28,7 @@ enum WidgetGallery {
                 family: .systemSmall,
                 width: 170, height: 170,
                 event: SnapshotEvent(
-                    id: UUID(), title: "服药提醒", symbol: "pills", accent: .teal,
+                    id: UUID(), title: L10n.string("template.medication.title"), symbol: "pills", accent: .teal,
                     kind: .intervalTimer, startDate: now,
                     endDate: now.addingTimeInterval(45 * 60), counter: 2, isCountDown: true
                 )
@@ -38,7 +38,7 @@ enum WidgetGallery {
                 family: .systemMedium,
                 width: 364, height: 170,
                 event: SnapshotEvent(
-                    id: UUID(), title: "宝宝喂养", symbol: "drop.fill", accent: .pink,
+                    id: UUID(), title: L10n.string("template.feeding.title"), symbol: "drop.fill", accent: .pink,
                     kind: .intervalTimer, startDate: now,
                     endDate: now.addingTimeInterval(2 * 3_600), counter: 5, isCountDown: true
                 )
@@ -48,7 +48,7 @@ enum WidgetGallery {
                 family: .systemLarge,
                 width: 364, height: 382,
                 event: SnapshotEvent(
-                    id: UUID(), title: "考试倒计时", symbol: "calendar.badge.clock", accent: .indigo,
+                    id: UUID(), title: L10n.string("template.exam.title"), symbol: "calendar.badge.clock", accent: .indigo,
                     kind: .countdownToDate, startDate: now,
                     endDate: now.addingTimeInterval(3 * 86_400 + 4 * 3_600), counter: 0, isCountDown: true
                 )

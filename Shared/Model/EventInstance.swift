@@ -5,12 +5,13 @@ struct RepeatRule: Codable, Hashable, Sendable {
     enum Frequency: String, Codable, CaseIterable, Sendable, Identifiable {
         case none, daily, everyNDays, weekly
         var id: String { rawValue }
+        /// 本地化 key，实际文案见 Localizable.strings。
         var displayName: String {
             switch self {
-            case .none: "不重复"
-            case .daily: "每天"
-            case .everyNDays: "每隔 N 天"
-            case .weekly: "每周"
+            case .none: "repeat.none"
+            case .daily: "repeat.daily"
+            case .everyNDays: "repeat.everyNDays"
+            case .weekly: "repeat.weekly"
             }
         }
     }

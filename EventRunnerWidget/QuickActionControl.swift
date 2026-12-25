@@ -10,7 +10,7 @@ struct QuickActionControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "com.opcyj.eventrunner.complete") {
             ControlWidgetButton(action: CompleteNextEventIntent()) {
-                Label("完成", systemImage: "checkmark.circle.fill")
+                Label("widget.done", systemImage: "checkmark.circle.fill")
             }
         }
     }
